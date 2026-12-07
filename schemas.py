@@ -1,7 +1,6 @@
 from marshmallow import Schema, fields, validates, validates_schema, ValidationError, validate
 
 
-# Basic exercise information
 class ExerciseSimpleSchema(Schema):
     id = fields.Int()
     name = fields.Str()
@@ -9,7 +8,6 @@ class ExerciseSimpleSchema(Schema):
     equipment_needed = fields.Bool()
 
 
-# Basic workout information
 class WorkoutSimpleSchema(Schema):
     id = fields.Int()
     date = fields.Date()
@@ -17,7 +15,6 @@ class WorkoutSimpleSchema(Schema):
     notes = fields.Str(allow_none=True)
 
 
-# Information about an exercise inside a workout
 class WorkoutExerciseForWorkoutSchema(Schema):
     id = fields.Int()
     reps = fields.Int(allow_none=True)
@@ -27,7 +24,6 @@ class WorkoutExerciseForWorkoutSchema(Schema):
     exercise = fields.Nested(ExerciseSimpleSchema)
 
 
-# Information about a workout inside an exercise
 class WorkoutExerciseForExerciseSchema(Schema):
     id = fields.Int()
     reps = fields.Int(allow_none=True)
@@ -37,7 +33,6 @@ class WorkoutExerciseForExerciseSchema(Schema):
     workout = fields.Nested(WorkoutSimpleSchema)
 
 
-# Schema used when creating exercises
 class ExerciseSchema(Schema):
     id = fields.Int(dump_only=True)
 
@@ -62,7 +57,6 @@ class ExerciseSchema(Schema):
             raise ValidationError("Exercise category cannot be empty")
 
 
-# Schema used when creating workouts
 class WorkoutSchema(Schema):
     id = fields.Int(dump_only=True)
 
@@ -80,7 +74,6 @@ class WorkoutSchema(Schema):
     )
 
 
-# Schema used when adding an exercise to a workout
 class WorkoutExerciseInputSchema(Schema):
     reps = fields.Int(allow_none=True, validate=validate.Range(min=1))
     sets = fields.Int(allow_none=True, validate=validate.Range(min=1))

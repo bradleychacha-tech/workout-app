@@ -5,7 +5,6 @@ from datetime import date
 
 with app.app_context():
 
-    # Create exercises if they do not exist
     squat = Exercise.query.filter_by(name="Squats").first()
 
     if squat is None:
@@ -38,7 +37,6 @@ with app.app_context():
 
     db.session.flush()
 
-    # Create a workout if it does not exist
     workout = Workout.query.filter_by(
         date=date(2026, 12, 1),
         notes="Morning fitness session"
@@ -53,7 +51,6 @@ with app.app_context():
         db.session.add(workout)
         db.session.flush()
 
-    # Add exercises to the workout
     squat_added = WorkoutExercise.query.filter_by(
         workout_id=workout.id,
         exercise_id=squat.id

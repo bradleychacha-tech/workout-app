@@ -21,7 +21,6 @@ db.init_app(app)
 migrate = Migrate(app, db)
 
 
-# Create schema objects
 workout_schema = WorkoutSchema()
 workouts_schema = WorkoutSchema(many=True)
 
@@ -31,7 +30,6 @@ exercises_schema = ExerciseSchema(many=True)
 workout_exercise_schema = WorkoutExerciseInputSchema()
 
 
-# HOME ROUTE
 @app.route("/")
 def home():
     return jsonify({
@@ -39,7 +37,6 @@ def home():
     })
 
 
-# GET ALL WORKOUTS
 @app.route("/workouts", methods=["GET"])
 def get_workouts():
     workouts = Workout.query.all()
@@ -47,7 +44,6 @@ def get_workouts():
     return jsonify(workouts_schema.dump(workouts)), 200
 
 
-# GET ONE WORKOUT
 @app.route("/workouts/<int:id>", methods=["GET"])
 def get_workout(id):
     workout = db.session.get(Workout, id)
@@ -58,7 +54,6 @@ def get_workout(id):
     return jsonify(workout_schema.dump(workout)), 200
 
 
-# CREATE A WORKOUT
 @app.route("/workouts", methods=["POST"])
 def create_workout():
     data = request.get_json() or {}
@@ -94,7 +89,6 @@ def create_workout():
         raise error
 
 
-# DELETE A WORKOUT
 @app.route("/workouts/<int:id>", methods=["DELETE"])
 def delete_workout(id):
     workout = db.session.get(Workout, id)
@@ -108,7 +102,6 @@ def delete_workout(id):
     return jsonify({"message": "Workout deleted successfully"}), 200
 
 
-# GET ALL EXERCISES
 @app.route("/exercises", methods=["GET"])
 def get_exercises():
     exercises = Exercise.query.all()
@@ -116,7 +109,6 @@ def get_exercises():
     return jsonify(exercises_schema.dump(exercises)), 200
 
 
-# GET ONE EXERCISE
 @app.route("/exercises/<int:id>", methods=["GET"])
 def get_exercise(id):
     exercise = db.session.get(Exercise, id)
@@ -127,7 +119,6 @@ def get_exercise(id):
     return jsonify(exercise_schema.dump(exercise)), 200
 
 
-# CREATE AN EXERCISE
 @app.route("/exercises", methods=["POST"])
 def create_exercise():
     data = request.get_json() or {}
@@ -163,7 +154,6 @@ def create_exercise():
         raise error
 
 
-# DELETE AN EXERCISE
 @app.route("/exercises/<int:id>", methods=["DELETE"])
 def delete_exercise(id):
     exercise = db.session.get(Exercise, id)
@@ -177,7 +167,6 @@ def delete_exercise(id):
     return jsonify({"message": "Exercise deleted successfully"}), 200
 
 
-# ADD AN EXERCISE TO A WORKOUT
 @app.route(
     "/workouts/<int:workout_id>/exercises/<int:exercise_id>/workout_exercises",
     methods=["POST"]
