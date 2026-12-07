@@ -1,74 +1,75 @@
 # Workout Application Backend
 
-## Project Description
+## Description
 
-This is a Flask REST API for a workout tracking application.
+This is a Flask API for managing workouts and exercises.
 
-The application allows trainers to create workouts, manage exercises, and add exercises to different workouts.
-
-It uses Flask, SQLAlchemy, SQLite, and Marshmallow.
+Users can create workouts, add exercises to workouts, view records, and delete them.
 
 ## Technologies Used
 
 - Python
 - Flask
-- Flask-SQLAlchemy
-- Flask-Migrate
-- Marshmallow
+- SQLAlchemy
 - SQLite
+- Marshmallow
 - Pipenv
 
-## Project Structure
+## Project Files
 
-- app.py - Contains the Flask application and API routes.
-- models.py - Contains the database models and relationships.
-- schemas.py - Handles serialization and validations.
-- seed.py - Adds example data to the database.
-- migrations/ - Contains database migration files.
+- `app.py` - Contains the API routes.
+- `models.py` - Contains the database models.
+- `schemas.py` - Handles data validation.
+- `seed.py` - Adds sample data.
+- `migrations/` - Contains database migration files.
 
-## Installation Instructions
+## Installation
 
 1. Clone the repository:
 
-   git clone YOUR_GITHUB_REPOSITORY_URL
+```bash
+git clone https://github.com/bradleychacha-tech/workout-app.git
+```
 
-2. Enter the project folder:
+2. Open the project folder:
 
-   cd workout-app
+```bash
+cd workout-app
+```
 
 3. Install dependencies:
 
-   pipenv install
+```bash
+pipenv install
+```
 
-4. Activate the virtual environment:
+4. Activate the environment:
 
-   pipenv shell
+```bash
+pipenv shell
+```
 
-5. Initialize migrations:
+## Database Setup
 
-   flask --app app db init
+Run the following commands:
 
-   Run this only when migrations have not already been created.
+```bash
+flask --app app db upgrade
+```
 
-6. Create a migration:
+Add sample data:
 
-   flask --app app db migrate -m "create workout tables"
+```bash
+python seed.py
+```
 
-7. Apply migrations:
+## Run the Application
 
-   flask --app app db upgrade
-
-8. Seed the database:
-
-   python seed.py
-
-## Running the Application
-
-Run:
-
+```bash
 flask --app app run
+```
 
-The application will run at:
+Open:
 
 http://127.0.0.1:5000
 
@@ -78,35 +79,38 @@ http://127.0.0.1:5000
 
 | Method | Endpoint | Description |
 |---|---|---|
-| GET | /workouts | Get all workouts |
-| GET | /workouts/<id> | Get one workout |
-| POST | /workouts | Create a workout |
-| DELETE | /workouts/<id> | Delete a workout |
+| GET | `/workouts` | View all workouts |
+| GET | `/workouts/<id>` | View one workout |
+| POST | `/workouts` | Create a workout |
+| DELETE | `/workouts/<id>` | Delete a workout |
 
 ### Exercises
 
 | Method | Endpoint | Description |
 |---|---|---|
-| GET | /exercises | Get all exercises |
-| GET | /exercises/<id> | Get one exercise |
-| POST | /exercises | Create an exercise |
-| DELETE | /exercises/<id> | Delete an exercise |
+| GET | `/exercises` | View all exercises |
+| GET | `/exercises/<id>` | View one exercise |
+| POST | `/exercises` | Create an exercise |
+| DELETE | `/exercises/<id>` | Delete an exercise |
 
 ### Workout Exercises
 
 | Method | Endpoint | Description |
 |---|---|---|
-| POST | /workouts/<workout_id>/exercises/<exercise_id>/workout_exercises | Add an exercise to a workout |
+| POST | `/workouts/<workout_id>/exercises/<exercise_id>/workout_exercises` | Add an exercise to a workout |
 
 ## Validations
 
-The application includes:
+The application checks:
+- Workout duration.
+- Exercise details.
+- Reps and sets.
+- Duplicate exercises.
+- Required information.
 
-- Database table constraints.
-- Model-level validations.
-- Marshmallow schema validations.
-- Prevention of duplicate exercises in the same workout.
-- Validation of workout duration, reps, sets, and exercise details.
+## Testing
+
+You can test the API using Postman or curl.
 
 ## Author
 
