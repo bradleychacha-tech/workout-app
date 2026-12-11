@@ -1,6 +1,7 @@
 from marshmallow import Schema, fields, validates, validates_schema, ValidationError, validate
 
 
+
 class ExerciseSimpleSchema(Schema):
     id = fields.Int()
     name = fields.Str()
@@ -37,7 +38,8 @@ class ExerciseSchema(Schema):
     id = fields.Int(dump_only=True)
 
     name = fields.Str(required=True, validate=validate.Length(min=1, max=100))
-    category = fields.Str(required=True, validate=validate.Length(min=1, max=100))
+    category = fields.Str(
+        required=True, validate=validate.Length(min=1, max=100))
     equipment_needed = fields.Bool(required=True)
 
     workout_exercises = fields.Nested(
